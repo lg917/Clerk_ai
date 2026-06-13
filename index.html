@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clerk — the white-glove AI sales associate for your store</title>
+  <meta name="description" content="Clerk greets every shopper, understands what they're really looking for, and guides them to the right piece — grounded in your real catalog. Embedded with one line." />
+  <style>
+    :root{
+      --green:#0e3b2e; --green-2:#155441; --green-deep:#082019;
+      --ink:#10241d; --paper:#f6f4ee; --card:#fffefb;
+      --gold:#b08d57; --gold-soft:#d8c3a0; --line:#e3ded2; --mute:#5f6b64;
+    }
+    *{box-sizing:border-box;margin:0}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+      background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,.serif{font-family:"Hoefler Text",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.01em}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1080px;margin-inline:auto;padding-inline:6vw}
+    .btn{display:inline-block;background:var(--gold);color:#1c1407;padding:14px 28px;border-radius:2px;
+      font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:transform .15s,background .15s}
+    .btn:hover{transform:translateY(-1px);background:#c29d63}
+    .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+    .btn.ghost:hover{background:rgba(255,255,255,.08)}
+    .btn.dark{background:var(--green);color:#fff}
+    .btn.dark:hover{background:var(--green-2)}
+    .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+
+    /* top bar */
+    header{position:sticky;top:0;z-index:50;background:rgba(8,32,25,.92);backdrop-filter:blur(8px);color:#fff}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+    .logo{font-family:Georgia,serif;font-size:22px;letter-spacing:.42em;text-transform:uppercase;padding-left:.42em}
+    .logo .g{color:var(--gold-soft)}
+    .nav nav a{font-size:13px;letter-spacing:.08em;margin-left:30px;opacity:.82}
+    .nav nav a:hover{opacity:1}
+    .nav .navcta{margin-left:30px}
+
+    /* hero */
+    .hero{background:radial-gradient(120% 130% at 80% 0%,var(--green-2) 0%,var(--green) 42%,var(--green-deep) 100%);
+      color:#fff;position:relative;overflow:hidden}
+    .hero::after{content:"";position:absolute;inset:0;background:
+      radial-gradient(60% 50% at 85% 20%,rgba(216,195,160,.14),transparent 70%);pointer-events:none}
+    .hero .wrap{padding-top:96px;padding-bottom:104px;position:relative;max-width:920px}
+    .hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;max-width:16ch}
+    .hero h1 em{font-style:italic;color:var(--gold-soft)}
+    .hero p.lead{margin-top:24px;font-size:19px;max-width:54ch;color:#e7ece8}
+    .hero .cta-row{margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+    .glove{font-size:13px;letter-spacing:.06em;color:#cdd6d0;margin-top:28px;display:flex;align-items:center;gap:10px}
+    .glove .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-soft)}
+
+    section{padding:88px 0}
+    .center{text-align:center}
+    h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15}
+    .lead2{color:var(--mute);font-size:17px;max-width:60ch;margin:16px auto 0}
+
+    /* problem */
+    .problem{background:var(--card);border-block:1px solid var(--line)}
+    .searchbar{display:flex;max-width:460px;margin:28px auto 0;border:1px solid var(--line);background:#fff;border-radius:2px}
+    .searchbar input{flex:1;border:none;outline:none;padding:14px 16px;font:inherit;font-size:14px}
+    .searchbar button{border:none;background:var(--green);color:#fff;padding:0 22px;cursor:pointer;letter-spacing:.1em;font-size:12px;text-transform:uppercase}
+
+    /* steps */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
+    .step .n{font-family:Georgia,serif;font-size:15px;color:var(--gold);border:1px solid var(--gold-soft);
+      width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px}
+    .step h3{font-size:21px;margin-bottom:8px}
+    .step p{color:var(--mute);font-size:15px}
+
+    /* features */
+    .features{background:var(--green-deep);color:#fff}
+    .features .lead2{color:#b9c4be}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+    .feat{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+      border:1px solid rgba(216,195,160,.18);border-radius:4px;padding:26px}
+    .feat h3{font-size:19px;margin-bottom:8px;color:#fff}
+    .feat p{color:#b9c4be;font-size:14.5px}
+    .feat .mark{color:var(--gold-soft);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+
+    /* demos */
+    .demos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+    .demo{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--card)}
+    .demo .top{height:120px;background:linear-gradient(135deg,var(--green) 0%,var(--green-deep) 100%)}
+    .demo.cartier .top{background:linear-gradient(135deg,#1a1a1a 0%,#3a2326 60%,#9e1b32 100%)}
+    .demo .body{padding:22px}
+    .demo h3{font-size:20px} .demo p{color:var(--mute);font-size:14px;margin:6px 0 16px}
+
+    /* pricing */
+    .pricing{background:var(--card);border-block:1px solid var(--line)}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;align-items:start}
+    .plan{border:1px solid var(--line);border-radius:6px;padding:30px;background:#fff}
+    .plan.featured{border-color:var(--gold);box-shadow:0 12px 40px rgba(14,59,46,.10);position:relative}
+    .plan.featured::before{content:"Most chosen";position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+      background:var(--gold);color:#1c1407;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px;border-radius:2px}
+    .plan h3{font-size:22px}
+    .plan .price{font-family:Georgia,serif;font-size:40px;margin:10px 0 2px}
+    .plan .price small{font-size:14px;color:var(--mute)}
+    .plan ul{list-style:none;padding:0;margin:18px 0 24px}
+    .plan li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#33433c}
+    .plan li::before{content:"✦ ";color:var(--gold)}
+
+    /* closing */
+    .closing{background:radial-gradient(120% 130% at 20% 0%,var(--green-2),var(--green) 55%,var(--green-deep));color:#fff;text-align:center}
+    .closing .lead2{color:#cdd6d0}
+
+    footer{background:var(--green-deep);color:#9fb0a8;font-size:13px;padding:40px 0}
+    .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    footer a{color:#cdd6d0}
+
+    @media(max-width:760px){.steps,.grid,.plans,.demos{grid-template-columns:1fr}.nav nav{display:none}}
+
+    /* boutique demo lightbox */
+    .boutique-modal{position:fixed;inset:0;z-index:200;display:none;background:rgba(8,32,25,.80);backdrop-filter:blur(5px)}
+    .boutique-modal.open{display:grid;place-items:center}
+    .boutique-frame{display:flex;flex-direction:column;width:min(1120px,94vw);height:min(88vh,880px);
+      background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+    .boutique-bar{flex:none;height:46px;background:var(--green-deep);color:#fff;display:flex;align-items:center;
+      justify-content:space-between;padding:0 8px 0 16px;font-size:13px;letter-spacing:.04em}
+    .boutique-bar .lbl b{font-family:Georgia,serif;letter-spacing:.06em}
+    .boutique-bar .lbl span{color:#9fb0a8;margin-left:8px}
+    .boutique-bar .acts{display:flex;align-items:center;gap:6px}
+    .boutique-bar a{color:var(--gold-soft);font-size:12px;padding:6px 10px}
+    .boutique-bar button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1;padding:6px 12px}
+    .boutique-frame iframe{flex:1;width:100%;border:0;display:block}
+    @media(max-width:760px){.boutique-bar .lbl span{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">Cl<span class="g">e</span>rk</div>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#features">The service</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demos">See it live</a>
+      </nav>
+      <a class="btn navcta srv" data-path="/signup" href="/signup">Get your associate</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">The white-glove sales associate, online</p>
+      <h1>Every shopper greeted. Every intention <em>understood</em>.</h1>
+      <p class="lead">Clerk is the online equal of your finest associate on the floor — it welcomes each
+        visitor, uncovers what they're truly looking for, and guides them to the right piece from your real
+        catalogue. No keyword search. No guesswork. Just considered, on-brand service, around the clock.</p>
+      <div class="cta-row">
+        <a class="btn srv" data-path="/signup" href="/signup">Open your boutique →</a>
+        <a class="btn ghost" href="#demos">See it live</a>
+      </div>
+      <div class="glove"><span class="dot"></span> Grounded only in your inventory — it never invents a product, a price, or a promise.</div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="wrap center">
+      <p class="kicker">The gap</p>
+      <h2>A search box can't read intent.</h2>
+      <p class="lead2">Your highest-intent shopper rarely arrives with a SKU. They arrive with a feeling —
+        “something for our anniversary, she likes the classic pieces but a little bolder.” Keyword search
+        returns nothing. A great associate would have sold the perfect piece.</p>
+      <form class="searchbar" onsubmit="event.preventDefault();this.querySelector('button').textContent='0 results'">
+        <input placeholder="a gift for my wife for our anniversary…" />
+        <button>Search</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap center">
+      <p class="kicker">White-glove onboarding</p>
+      <h2>Live on your store within the hour.</h2>
+    </div>
+    <div class="wrap">
+      <div class="steps">
+        <div class="step">
+          <div class="n">I</div>
+          <h3>We learn your catalogue</h3>
+          <p>Point Clerk at your site, Shopify, or product feed. It reads every piece and infers the style and
+            occasion it suits — even attributes you never tagged.</p>
+        </div>
+        <div class="step">
+          <div class="n">II</div>
+          <h3>One line to embed</h3>
+          <p>A single script tag, on any platform. The associate appears, dressed in your colours and your
+            voice. Nothing to maintain.</p>
+        </div>
+        <div class="step">
+          <div class="n">III</div>
+          <h3>It qualifies and sells</h3>
+          <p>It uncovers the real need, proposes two or three pieces with a reason for each, and answers the
+            brand, engraving, and shipping questions a real associate fields.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="wrap center">
+      <p class="kicker">The standard of service</p>
+      <h2 style="color:#fff">Composed like your best associate.</h2>
+      <p class="lead2">Not a chatbot. A trained associate who reads the room.</p>
+    </div>
+    <div class="wrap">
+      <div class="grid">
+        <div class="feat"><div class="mark">Discovery</div><h3>Reads the deep need</h3>
+          <p>Beyond occasion and budget — it understands what the piece must <em>say</em>, reflects it back, and
+            leads with a confident recommendation.</p></div>
+        <div class="feat"><div class="mark">Trust</div><h3>Grounded in your catalogue</h3>
+          <p>Every recommendation comes from your live inventory. It cannot invent a product, a price, or a
+            policy — an architectural guarantee, not a hope.</p></div>
+        <div class="feat"><div class="mark">Brand-safe</div><h3>Speaks in your voice</h3>
+          <p>Your tone, your greeting, your boundaries. Set topics it should never discuss. It stays on-brand,
+            every time.</p></div>
+        <div class="feat"><div class="mark">Concierge</div><h3>Answers, not just sells</h3>
+          <p>Engraving, tax-free, shipping, returns, sizing, care — answered from your knowledge base, then
+            gently back to the sale.</p></div>
+        <div class="feat"><div class="mark">Proof</div><h3>Measured uplift</h3>
+          <p>A built-in A/B holdout shows assisted vs. unassisted conversion and order value — the lift, in your
+            own dashboard.</p></div>
+        <div class="feat"><div class="mark">Insight</div><h3>Hears missed demand</h3>
+          <p>It surfaces what shoppers asked for that you don't carry yet — a quiet, continuous read on what to
+            stock next.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMOS -->
+  <section id="demos">
+    <div class="wrap center">
+      <p class="kicker">See it live</p>
+      <h2>Step onto the floor.</h2>
+      <p class="lead2">Two boutiques, two voices, one associate. Click the ✦ and ask for a gift.</p>
+    </div>
+    <div class="wrap">
+      <div class="demos">
+        <div class="demo">
+          <div class="top"></div>
+          <div class="body"><h3>Maison Lumière</h3>
+            <p>An independent Place Vendôme house — warm, discreet, classic.</p>
+            <a class="btn dark srv" data-demo data-path="/demo" data-label="Maison Lumière" href="/demo">Enter the boutique →</a></div>
+        </div>
+        <div class="demo cartier">
+          <div class="top"></div>
+          <div class="body"><h3>Cartier</h3>
+            <p>A luxury maison at scale — jewellery and watches, the full register.</p>
+            <a class="btn dark srv" data-demo data-path="/cartier" data-label="Cartier" href="/cartier">Enter the boutique →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <div class="wrap center">
+      <p class="kicker">Membership</p>
+      <h2>Priced against the lift it creates.</h2>
+      <p class="lead2">Every plan includes catalogue ingestion, the embeddable associate, revenue attribution,
+        and your merchant dashboard. Start a conversation; the ROI writes itself.</p>
+    </div>
+    <div class="wrap">
+      <div class="plans">
+        <div class="plan">
+          <h3>Starter</h3>
+          <div class="price">€99<small>/mo</small></div>
+          <p class="lead2" style="margin:0">For boutiques finding their feet.</p>
+          <ul>
+            <li>5,000 conversations / month</li>
+            <li>Catalogue ingestion & enrichment</li>
+            <li>Funnel & revenue attribution</li>
+            <li>Email support</li>
+          </ul>
+          <a class="btn dark srv" data-path="/signup?plan=starter" href="/signup?plan=starter">Choose Starter</a>
+        </div>
+        <div class="plan featured">
+          <h3>Growth</h3>
+          <div class="price">€399<small>/mo</small></div>
+          <p class="lead2" style="margin:0">For stores scaling assisted sales.</p>
+          <ul>
+            <li>25,000 conversations / month</li>
+            <li>A/B uplift measurement</li>
+            <li>AI missed-demand insights</li>
+            <li>Scheduled catalogue re-crawls</li>
+          </ul>
+          <a class="btn srv" data-path="/signup?plan=growth" href="/signup?plan=growth">Choose Growth</a>
+        </div>
+        <div class="plan">
+          <h3>Enterprise</h3>
+          <div class="price">Bespoke</div>
+          <p class="lead2" style="margin:0">For maisons and high-volume retail.</p>
+          <ul>
+            <li>Unlimited conversations</li>
+            <li>Custom vertical playbooks</li>
+            <li>Dedicated onboarding</li>
+            <li>Priority support & SLAs</li>
+          </ul>
+          <a class="btn dark srv" data-path="/signup?plan=enterprise" href="/signup?plan=enterprise">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="wrap">
+      <p class="kicker">An associate for every shopper</p>
+      <h2 style="color:#fff;max-width:18ch;margin-inline:auto">Give every visitor the welcome your best customer gets.</h2>
+      <p class="lead2">Live within the hour. One line to embed. Cancel any time.</p>
+      <div style="margin-top:32px"><a class="btn srv" data-path="/signup" href="/signup">Open your boutique →</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div><span class="logo" style="font-size:16px">Cl<span class="g">e</span>rk</span> &nbsp; The white-glove AI sales associate.</div>
+      <div><a class="srv" data-path="/signup" href="/signup">Get started</a> · <a href="#pricing">Pricing</a> · <a class="srv" data-path="/dashboard" href="/dashboard">Merchant sign in</a></div>
+    </div>
+  </footer>
+
+  <!-- Live boutique demo, run inline via an iframe pointed at your Clerk server. -->
+  <div class="boutique-modal" id="boutiqueModal" onclick="if(event.target===this)closeBoutique()">
+    <div class="boutique-frame">
+      <div class="boutique-bar">
+        <span class="lbl"><b id="boutiqueLabel">Maison Lumière</b><span>click the ✦ bottom-right to chat with the associate</span></span>
+        <span class="acts">
+          <a id="boutiqueOpen" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+          <button type="button" onclick="closeBoutique()" aria-label="Close demo">✕</button>
+        </span>
+      </div>
+      <iframe id="boutiqueFrame" title="Live boutique demo" src="about:blank" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- Shown when no backend is configured (the live app isn't connected yet). -->
+  <div class="boutique-modal" id="noticeModal" onclick="if(event.target===this)closeNotice()">
+    <div class="boutique-frame" style="height:auto;width:min(540px,94vw)">
+      <div class="boutique-bar"><span class="lbl"><b>Live demo &amp; sign-up</b></span>
+        <span class="acts"><button type="button" onclick="closeNotice()" aria-label="Close">✕</button></span></div>
+      <div style="padding:28px;color:#10241d;line-height:1.65">
+        <p style="margin-bottom:12px">This is the static storefront. The live associate, the boutique demos, and
+          self-serve sign-up run from the Clerk application server.</p>
+        <p style="margin-bottom:16px"><b>To see it working:</b> run the app locally (<code>launch.bat</code> or
+          <code>npm start</code>) and open <code>http://localhost:8787/</code> — or deploy the app to any Node host and
+          set <code>BACKEND_URL</code> at the top of this file's script, then everything below activates here.</p>
+        <a class="btn dark" href="https://github.com/lg917/online-sales-agent" target="_blank" rel="noopener">View the project on GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Connect the live app ───────────────────────────────────────────────
+    // This page is a static storefront and hosts fine on GitHub Pages on its own.
+    // The boutique demos and sign-up need the Clerk server. Leave BACKEND_URL empty
+    // to host the page alone (links show a friendly notice); once you deploy the app
+    // (or run it locally), set it to that server's URL — no trailing slash. e.g.:
+    //   var BACKEND_URL = "https://your-clerk-app.onrender.com";
+    var BACKEND_URL = "";
+    // ───────────────────────────────────────────────────────────────────────
+
+    var BASE = BACKEND_URL.replace(/\/+$/, "");
+
+    function openBoutique(e, url, label) {
+      if (e) e.preventDefault();
+      document.getElementById("boutiqueLabel").textContent = label;
+      document.getElementById("boutiqueOpen").href = url;
+      document.getElementById("boutiqueFrame").src = url;       // load on demand
+      document.getElementById("boutiqueModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      return false;
+    }
+    function closeBoutique() {
+      document.getElementById("boutiqueModal").classList.remove("open");
+      document.getElementById("boutiqueFrame").src = "about:blank"; // ends the demo session
+      document.body.style.overflow = "";
+    }
+    function showNotice() { document.getElementById("noticeModal").classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeNotice() { document.getElementById("noticeModal").classList.remove("open"); document.body.style.overflow = ""; }
+
+    // Wire every server-backed link to the configured backend, or to the notice.
+    document.querySelectorAll("a.srv").forEach(function (a) {
+      var path = a.getAttribute("data-path");
+      if (BASE) {
+        a.href = BASE + path;
+        if (a.hasAttribute("data-demo")) {
+          a.target = "";
+          a.addEventListener("click", function (e) { openBoutique(e, BASE + path, a.getAttribute("data-label") || ""); });
+        }
+      } else {
+        a.addEventListener("click", function (e) { e.preventDefault(); showNotice(); });
+      }
+    });
+
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeBoutique(); closeNotice(); } });
+  </script>
+</body>
+</html>
