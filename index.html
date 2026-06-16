@@ -25,6 +25,12 @@
     .btn.ghost:hover{background:rgba(255,255,255,.08)}
     .btn.dark{background:var(--green);color:#fff}
     .btn.dark:hover{background:var(--green-2)}
+    /* "Coming soon" treatment for actions that need the live application */
+    .btn.soon{background:var(--line);color:var(--mute);cursor:default}
+    .btn.soon:hover{transform:none;background:var(--line)}
+    a.soon:not(.btn){color:var(--mute);cursor:default}
+    .soon-tag{display:inline-block;margin-left:8px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+      background:var(--gold-soft);color:#1c1407;padding:2px 7px;border-radius:999px;vertical-align:middle}
     .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 
     /* top bar */
@@ -174,7 +180,7 @@
   <section id="how">
     <div class="wrap center">
       <p class="kicker">White-glove onboarding</p>
-      <h2>Live on your store within the hour.</h2>
+      <h2>Live on your store the same day — the moment you approve.</h2>
     </div>
     <div class="wrap">
       <div class="steps">
@@ -227,6 +233,15 @@
         <div class="feat"><div class="mark">Insight</div><h3>Hears missed demand</h3>
           <p>It surfaces what shoppers asked for that you don't carry yet — a quiet, continuous read on what to
             stock next.</p></div>
+        <div class="feat"><div class="mark">Control</div><h3>Review before go-live</h3>
+          <p>You approve the catalogue and brand knowledge before a shopper sees it — and upload your own
+            documents (PDF, Word, slides) the crawler can't reach. Nothing goes live unreviewed.</p></div>
+        <div class="feat"><div class="mark">Your team</div><h3>Built for the whole team</h3>
+          <p>Marketing, the service desk, IT, and the website owner each sign in with the right access — invite
+            the people who actually run your store.</p></div>
+        <div class="feat"><div class="mark">Assurance</div><h3>Enterprise-ready</h3>
+          <p>Role-based access with single sign-on, a tamper-evident audit trail, and EU data residency on
+            request — brand-safety and privacy built in from the first line.</p></div>
       </div>
     </div>
   </section>
@@ -261,8 +276,9 @@
     <div class="wrap center">
       <p class="kicker">Membership</p>
       <h2>Priced against the lift it creates.</h2>
-      <p class="lead2">Every plan includes catalogue ingestion, the embeddable associate, revenue attribution,
-        and your merchant dashboard. Start a conversation; the ROI writes itself.</p>
+      <p class="lead2">A modest base, plus a small share of the sales we assist — we win only when you do.
+        Every plan includes catalogue ingestion, the embeddable associate, revenue attribution, and your
+        merchant dashboard.</p>
     </div>
     <div class="wrap">
       <div class="plans">
@@ -271,7 +287,8 @@
           <div class="price">€99<small>/mo</small></div>
           <p class="lead2" style="margin:0">For boutiques finding their feet.</p>
           <ul>
-            <li>5,000 conversations / month</li>
+            <li>800 guided conversations / month</li>
+            <li>+ 1% commission on assisted sales</li>
             <li>Catalogue ingestion & enrichment</li>
             <li>Funnel & revenue attribution</li>
             <li>Email support</li>
@@ -283,10 +300,11 @@
           <div class="price">€399<small>/mo</small></div>
           <p class="lead2" style="margin:0">For stores scaling assisted sales.</p>
           <ul>
-            <li>25,000 conversations / month</li>
-            <li>A/B uplift measurement</li>
-            <li>AI missed-demand insights</li>
-            <li>Scheduled catalogue re-crawls</li>
+            <li>3,000 guided conversations / month</li>
+            <li>+ 0.5% commission on assisted sales</li>
+            <li>A/B uplift & missed-demand insights</li>
+            <li>Team accounts & roles</li>
+            <li>Review before go-live & site re-crawls</li>
           </ul>
           <a class="btn srv" data-path="/signup?plan=growth" href="/signup?plan=growth">Choose Growth</a>
         </div>
@@ -295,7 +313,8 @@
           <div class="price">Bespoke</div>
           <p class="lead2" style="margin:0">For maisons and high-volume retail.</p>
           <ul>
-            <li>Unlimited conversations</li>
+            <li>High-volume conversations</li>
+            <li>Premium (Opus) associate</li>
             <li>Custom vertical playbooks</li>
             <li>Dedicated onboarding</li>
             <li>Priority support & SLAs</li>
@@ -311,7 +330,7 @@
     <div class="wrap">
       <p class="kicker">An associate for every shopper</p>
       <h2 style="color:#fff;max-width:18ch;margin-inline:auto">Give every visitor the welcome your best customer gets.</h2>
-      <p class="lead2">Live within the hour. One line to embed. Cancel any time.</p>
+      <p class="lead2">Review, approve, go live. One line to embed. Cancel any time.</p>
       <div style="margin-top:32px"><a class="btn srv" data-path="/signup" href="/signup">Open your boutique →</a></div>
     </div>
   </section>
@@ -337,28 +356,27 @@
     </div>
   </div>
 
-  <!-- Shown when no backend is configured (the live app isn't connected yet). -->
+  <!-- Shown for actions that need the live application, which isn't public yet. -->
   <div class="boutique-modal" id="noticeModal" onclick="if(event.target===this)closeNotice()">
     <div class="boutique-frame" style="height:auto;width:min(540px,94vw)">
-      <div class="boutique-bar"><span class="lbl"><b>Live demo &amp; sign-up</b></span>
+      <div class="boutique-bar"><span class="lbl"><b>Coming soon</b></span>
         <span class="acts"><button type="button" onclick="closeNotice()" aria-label="Close">✕</button></span></div>
       <div style="padding:28px;color:#10241d;line-height:1.65">
-        <p style="margin-bottom:12px">This is the static storefront. The live associate, the boutique demos, and
-          self-serve sign-up run from the Clerk application server.</p>
-        <p style="margin-bottom:16px"><b>To see it working:</b> run the app locally (<code>launch.bat</code> or
-          <code>npm start</code>) and open <code>http://localhost:8787/</code> — or deploy the app to any Node host and
-          set <code>BACKEND_URL</code> at the top of this file's script, then everything below activates here.</p>
-        <a class="btn dark" href="https://github.com/lg917/online-sales-agent" target="_blank" rel="noopener">View the project on GitHub ↗</a>
+        <p style="margin-bottom:12px">Clerk's self-serve onboarding and live boutique demos are launching shortly.</p>
+        <p style="margin-bottom:0">To arrange a private demonstration on your own collection — or to be among the
+          first houses — we'd be glad to speak. Reach us at
+          <a href="mailto:hello@clerk.ai" style="color:var(--green-2);font-weight:600">hello@clerk.ai</a>.</p>
       </div>
     </div>
   </div>
 
   <script>
     // ── Connect the live app ───────────────────────────────────────────────
-    // This page is a static storefront and hosts fine on GitHub Pages on its own.
-    // The boutique demos and sign-up need the Clerk server. Leave BACKEND_URL empty
-    // to host the page alone (links show a friendly notice); once you deploy the app
-    // (or run it locally), set it to that server's URL — no trailing slash. e.g.:
+    // This is the public marketing site and hosts fine on its own (e.g. GitHub Pages).
+    // Anything that needs the Clerk application — sign-up, the merchant dashboard, and the
+    // live boutique demos — requires the Node server. Leave BACKEND_URL empty to keep this
+    // a static site: those actions render as "Coming soon". Once the app is deployed, set
+    // it to that server's URL (no trailing slash) and every action activates. e.g.:
     //   var BACKEND_URL = "https://your-clerk-app.onrender.com";
     var BACKEND_URL = "";
     // ───────────────────────────────────────────────────────────────────────
@@ -382,7 +400,8 @@
     function showNotice() { document.getElementById("noticeModal").classList.add("open"); document.body.style.overflow = "hidden"; }
     function closeNotice() { document.getElementById("noticeModal").classList.remove("open"); document.body.style.overflow = ""; }
 
-    // Wire every server-backed link to the configured backend, or to the notice.
+    // Wire every server-backed link: to the live backend when configured, otherwise mark
+    // it "Coming soon" (a tag on buttons, a suffix on text links) and open the notice.
     document.querySelectorAll("a.srv").forEach(function (a) {
       var path = a.getAttribute("data-path");
       if (BASE) {
@@ -392,6 +411,11 @@
           a.addEventListener("click", function (e) { openBoutique(e, BASE + path, a.getAttribute("data-label") || ""); });
         }
       } else {
+        a.removeAttribute("href");
+        a.classList.add("soon");
+        a.insertAdjacentHTML("beforeend", a.classList.contains("btn")
+          ? '<span class="soon-tag">Coming soon</span>'
+          : ' <span class="soon-tag">soon</span>');
         a.addEventListener("click", function (e) { e.preventDefault(); showNotice(); });
       }
     });
